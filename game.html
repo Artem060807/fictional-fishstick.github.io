@@ -1,0 +1,205 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Игра|Фомичёв Артём Денисович </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="./img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./img/favicon-16x16.png">
+    <link rel="manifest" href="./img/site.webmanifest">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Артём<span>.Сайт</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="essay.html"><i class="fas fa-book"></i> ЭССЕ</a></li>
+                <li><a href="formula.html"><i class="fas fa-calculator"></i> Формула</a></li>
+                <li><a href="map.html"><i class="fas fa-map"></i> Карта</a></li>
+                <li><a href="equation.html"><i class="fas fa-square-root-alt"></i> Уравнение</a></li>
+                <li><a href="game.html" class="active"><i class="fas fa-gamepad"></i> Игра</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Угадай число - Игра</title>
+</head>
+    <div class="game-container">
+        <h1>🎮 Угадай число 🎮</h1>
+        <p class="subtitle">Проверь свою интуицию!</p>
+
+        <div class="rules">
+            <h3>📜 Правила игры:</h3>
+            <ol>
+                <li>Я загадал <strong>случайное число от 1 до 100</strong>.</li>
+                <li>Ваша задача — <strong>угадать это число</strong>.</li>
+                <li>После каждой попытки я скажу, <strong>больше</strong> или <strong>меньше</strong> ваше число загаданного.</li>
+                <li>У вас есть <strong>максимум 10 попыток</strong>.</li>
+                <li>Если угадаете — победа! Если попытки закончатся — игра завершится.</li>
+                <li>Начните с ввода числа и нажмите <strong>"Проверить"</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="game-area">
+            <div class="input-area">
+                <input type="number" id="userGuess" min="1" max="100" placeholder="1 - 100" autofocus>
+                <div>
+                    <button id="checkBtn">Проверить</button>
+                    <button id="restartBtn">Новая игра</button>
+                </div>
+            </div>
+
+            <div id="attempts">Попыток использовано: <span id="attemptsCount">0</span> из 10</div>
+
+            <div id="message">Введите число и нажмите "Проверить"</div>
+
+            <div id="history">
+                <div><strong>История попыток:</strong></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Игра полностью работает в вашем браузере. Приятной игры!
+        </div>
+    </div>
+
+    <script>
+        // Игровые переменные
+        let secretNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+        const maxAttempts = 10;
+        let gameOver = false;
+
+        // Элементы DOM
+        const userGuessInput = document.getElementById('userGuess');
+        const checkBtn = document.getElementById('checkBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const messageDisplay = document.getElementById('message');
+        const attemptsDisplay = document.getElementById('attemptsCount');
+        const historyDisplay = document.getElementById('history');
+
+        // Функция для обновления сообщения
+        function showMessage(text, className = '') {
+            messageDisplay.textContent = text;
+            messageDisplay.className = '';
+            if (className) {
+                messageDisplay.classList.add(className);
+            }
+        }
+
+        // Функция для добавления записи в историю
+        function addToHistory(guess, result) {
+            const historyEntry = document.createElement('div');
+            historyEntry.innerHTML = `<strong>${guess}</strong> — ${result}`;
+            historyDisplay.appendChild(historyEntry);
+            // Прокрутка к последней записи
+            historyDisplay.scrollTop = historyDisplay.scrollHeight;
+        }
+
+        // Функция проверки числа
+        function checkGuess() {
+            if (gameOver) return;
+
+            const userGuess = parseInt(userGuessInput.value);
+
+            // Проверка ввода
+            if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+                showMessage('Пожалуйста, введите число от 1 до 100!', 'hint');
+                userGuessInput.value = '';
+                userGuessInput.focus();
+                return;
+            }
+
+            attempts++;
+            attemptsDisplay.textContent = attempts;
+
+            let resultText = '';
+            let messageClass = '';
+
+            // Сравнение с загаданным числом
+            if (userGuess === secretNumber) {
+                resultText = `✅ Ура! Вы угадали число ${secretNumber} за ${attempts} попыток!`;
+                messageClass = 'win';
+                gameOver = true;
+                checkBtn.disabled = true;
+                userGuessInput.disabled = true;
+                addToHistory(userGuess, `✅ Угадал! (Число: ${secretNumber})`);
+            } else if (attempts >= maxAttempts) {
+                resultText = `❌ Игра окончена! Вы исчерпали все попытки. Загаданное число было: ${secretNumber}`;
+                messageClass = 'loss';
+                gameOver = true;
+                checkBtn.disabled = true;
+                userGuessInput.disabled = true;
+                addToHistory(userGuess, `❌ Попытки закончились (Было: ${secretNumber})`);
+            } else if (userGuess < secretNumber) {
+                resultText = `🔺 Число ${userGuess} меньше загаданного. Попробуйте больше!`;
+                messageClass = 'hint';
+                addToHistory(userGuess, '🔺 Меньше');
+            } else {
+                resultText = `🔻 Число ${userGuess} больше загаданного. Попробуйте меньше!`;
+                messageClass = 'hint';
+                addToHistory(userGuess, '🔻 Больше');
+            }
+
+            showMessage(resultText, messageClass);
+            userGuessInput.value = '';
+            userGuessInput.focus();
+        }
+
+        // Функция начала новой игры
+        function startNewGame() {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            gameOver = false;
+
+            attemptsDisplay.textContent = attempts;
+            showMessage('Введите число и нажмите "Проверить"');
+            userGuessInput.value = '';
+            userGuessInput.disabled = false;
+            userGuessInput.focus();
+            checkBtn.disabled = false;
+
+            // Очистка истории, кроме заголовка
+            const historyTitle = historyDisplay.firstElementChild;
+            historyDisplay.innerHTML = '';
+            historyDisplay.appendChild(historyTitle);
+
+            // Консоль для отладки (можно удалить)
+            console.log(`Новая игра! Загадано число: ${secretNumber}`);
+        }
+
+        // Обработчики событий
+        checkBtn.addEventListener('click', checkGuess);
+        restartBtn.addEventListener('click', startNewGame);
+
+        // Нажатие Enter в поле ввода
+        userGuessInput.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                checkGuess();
+            }
+        });
+
+        // Начальное сообщение в консоли (можно удалить)
+        console.log(`Загадано число: ${secretNumber}`);
+    </script>
+
+    <footer>
+            <p>© 2025 Фомичёв Артём Денисович. Игра.</p>
+        </footer>
+
+</body>
+</html>

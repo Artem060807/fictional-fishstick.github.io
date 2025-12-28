@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уравнение |Фомичёв Артём Денисович </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="./img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./img/favicon-16x16.png">
+    <link rel="manifest" href="./img/site.webmanifest">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Артём<span>.Сайт</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="essay.html"><i class="fas fa-book"></i> ЭССЕ</a></li>
+                <li><a href="formula.html"><i class="fas fa-calculator"></i> Формула</a></li>
+                <li><a href="map.html"><i class="fas fa-map"></i> Карта</a></li>
+                <li><a href="equation.html" class="active"><i class="fas fa-square-root-alt"></i> Уравнение</a></li>
+                <li><a href="game.html"><i class="fas fa-gamepad"></i> Игра</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #f9fafb 100%);
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 5px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .formula-card {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+        
+        .formula-title {
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .formula {
+            font-size: 2.2rem;
+            text-align: center;
+            font-weight: bold;
+            margin: 15px 0;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .formula-explanation {
+            font-size: 1rem;
+            text-align: center;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        
+        .calculator {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .input-container {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            transition: all 0.3s;
+            outline: none;
+            text-align: center;
+        }
+        
+        input[type="number"]:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 16px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        #calculateBtn {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            color: white;
+            flex: 2;
+        }
+        
+        #calculateBtn:hover {
+            background: linear-gradient(to right, #27ae60, #219653);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(39, 174, 96, 0.3);
+        }
+        
+        #resetBtn {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            color: white;
+            flex: 1;
+        }
+        
+        #resetBtn:hover {
+            background: linear-gradient(to right, #c0392b, #a93226);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(231, 76, 60, 0.3);
+        }
+        
+        .result-section {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #3498db;
+            margin-top: 30px;
+        }
+        
+        .result-title {
+            color: #2c3e50;
+            margin-top: 0;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        
+        .calculation-steps {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+        
+        .step {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .step-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .step-content {
+            font-size: 1.2rem;
+            font-family: 'Courier New', monospace;
+            color: #2c3e50;
+        }
+        
+        .final-result {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: rgba(39, 174, 96, 0.1);
+            border-radius: 10px;
+            border: 2px dashed #27ae60;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #7f8c8d;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .input-container {
+                min-width: 100%;
+            }
+            
+            .formula {
+                font-size: 1.8rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+    <div class="container">
+        <h1>🧮 Калькулятор квадрата суммы</h1>
+        <p class="subtitle">Вычисление формулы (a + b)² = a² + 2ab + b²</p>
+        
+        <div class="formula-card">
+            <h3 class="formula-title">Формула квадрата суммы:</h3>
+            <div class="formula">(a + b)² = a² + 2ab + b²</div>
+            <p class="formula-explanation">Квадрат суммы двух чисел равен сумме квадратов этих чисел плюс удвоенное произведение этих чисел</p>
+        </div>
+        
+        <div class="calculator">
+            <div class="input-group">
+                <div class="input-container">
+                    <label for="inputA">Введите значение a:</label>
+                    <input type="number" id="inputA" placeholder="Например: 5" step="any">
+                </div>
+                
+                <div class="input-container">
+                    <label for="inputB">Введите значение b:</label>
+                    <input type="number" id="inputB" placeholder="Например: 3" step="any">
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button id="calculateBtn">🔢 Вычислить квадрат суммы</button>
+                <button id="resetBtn">🔄 Сбросить</button>
+            </div>
+        </div>
+        
+        <div class="result-section" id="resultSection" style="display: none;">
+            <h3 class="result-title">Результат вычисления:</h3>
+            
+            <div class="calculation-steps">
+                <div class="step">
+                    <div class="step-title">1. Исходные значения:</div>
+                    <div class="step-content" id="originalValues">a = , b = </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">2. Вычисление суммы (a + b):</div>
+                    <div class="step-content" id="sumStep">( + ) = </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">3. Вычисление квадрата суммы:</div>
+                    <div class="step-content" id="squareStep">( + )² = ² = </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">4. Проверка по формуле (a² + 2ab + b²):</div>
+                    <div class="step-content" id="formulaStep">
+                        a² + 2ab + b² = ² + 2 × × + ² = <br>
+                        =  +  +  = 
+                    </div>
+                </div>
+            </div>
+            
+            <div class="final-result" id="finalResult">(a + b)² = </div>
+        </div>
+        
+        <div class="footer">
+            <p>Калькулятор квадрата суммы | Формула: (a + b)² = a² + 2ab + b²</p>
+            <p>Введите любые числовые значения для a и b (целые или дробные)</p>
+        </div>
+    </div>
+
+    <script>
+        // Получаем элементы DOM
+        const inputA = document.getElementById('inputA');
+        const inputB = document.getElementById('inputB');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultSection = document.getElementById('resultSection');
+        
+        // Элементы для отображения шагов вычисления
+        const originalValues = document.getElementById('originalValues');
+        const sumStep = document.getElementById('sumStep');
+        const squareStep = document.getElementById('squareStep');
+        const formulaStep = document.getElementById('formulaStep');
+        const finalResult = document.getElementById('finalResult');
+        
+        // Функция вычисления квадрата суммы
+        function calculateSquareOfSum() {
+            // Получаем значения из полей ввода
+            const a = parseFloat(inputA.value);
+            const b = parseFloat(inputB.value);
+            
+            // Проверяем, что оба значения введены и являются числами
+            if (isNaN(a) || isNaN(b)) {
+                alert('Пожалуйста, введите числовые значения для a и b!');
+                return;
+            }
+            
+            // Вычисляем компоненты формулы
+            const sum = a + b;
+            const squareOfSum = Math.pow(sum, 2);
+            
+            const aSquared = Math.pow(a, 2);
+            const bSquared = Math.pow(b, 2);
+            const twoAB = 2 * a * b;
+            const formulaResult = aSquared + twoAB + bSquared;
+            
+            // Отображаем шаги вычисления
+            originalValues.textContent = `a = ${a}, b = ${b}`;
+            sumStep.textContent = `(${a} + ${b}) = ${sum}`;
+            squareStep.textContent = `(${a} + ${b})² = ${sum}² = ${squareOfSum}`;
+            
+            // Форматируем отображение шагов формулы
+            formulaStep.innerHTML = `
+                a² + 2ab + b² = ${a}² + 2 × ${a} × ${b} + ${b}² = <br>
+                = ${aSquared} + ${twoAB} + ${bSquared} = ${formulaResult}
+            `;
+            
+            // Отображаем финальный результат
+            finalResult.textContent = `(${a} + ${b})² = ${squareOfSum}`;
+            
+            // Показываем секцию с результатами
+            resultSection.style.display = 'block';
+            
+            // Прокручиваем к результатам
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // Функция сброса формы
+        function resetForm() {
+            inputA.value = '';
+            inputB.value = '';
+            resultSection.style.display = 'none';
+            inputA.focus();
+        }
+        
+        // Обработчики событий
+        calculateBtn.addEventListener('click', calculateSquareOfSum);
+        resetBtn.addEventListener('click', resetForm);
+        
+        // Возможность нажимать Enter для вычисления
+        inputA.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                calculateSquareOfSum();
+            }
+        });
+        
+        inputB.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                calculateSquareOfSum();
+            }
+        });
+        
+        // Автоматически фокусируемся на первом поле при загрузке
+        inputA.focus();
+        
+        // Пример вычисления при загрузке (можно удалить)
+        window.addEventListener('load', function() {
+            // Можно раскомментировать для демонстрации
+            // inputA.value = "5";
+            // inputB.value = "3";
+        });
+    </script>
+
+    <footer>
+            <p>© 2025 Фомичёв Артём Денисович. Уравнение.</p>
+        </footer>
+    
+</body>
+</html>

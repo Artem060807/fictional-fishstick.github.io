@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная|Фомичёв Артём Денисович</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="./img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./img/favicon-16x16.png">
+    <link rel="manifest" href="./img/site.webmanifest">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Артём<span>.Сайт</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="essay.html"><i class="fas fa-book"></i> ЭССЕ</a></li>
+                <li><a href="formula.html"><i class="fas fa-calculator"></i> Формула</a></li>
+                <li><a href="map.html"><i class="fas fa-map"></i> Карта</a></li>
+                <li><a href="equation.html"><i class="fas fa-square-root-alt"></i> Уравнение</a></li>
+                <li><a href="game.html"><i class="fas fa-gamepad"></i> Игра</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой секция -->
+    <header class="hero">
+        <div class="hero-container">
+            <!-- Левая часть: Фотография и информация -->
+            <div class="hero-left">
+                <div class="profile-section">
+                    <div class="profile-image-container">
+                        <img id="profileImage" src="img/IMG_20240806_164749_227@-1252105579.jpg" alt="Фомичёв Артём Денисович" class="profile-image">
+                        <div class="image-overlay">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                    <div class="profile-upload-info">
+                        <p class="upload-hint"><i class="fas fa-info-circle"></i> Нажмите на фото для загрузки</p>
+                        <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="personal-info">
+                    <h2>Личная информация</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-user"></i> Фамилия:</span>
+                            <span class="info-value">Фомичёв</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-user"></i> Имя:</span>
+                            <span class="info-value">Артём</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-user"></i> Отчество:</span>
+                            <span class="info-value">Денисович</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-graduation-cap"></i> Факультет:</span>
+                            <a href="https://donntu.ru/fisp" class="info-value link" target="_blank">Интеллектуальных систем и программирования</a>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-university"></i> Кафедра:</span>
+                            <a href="https://donntu.ru/fisp/ki" class="info-value link" target="_blank">КИ</a>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-users"></i> Группа:</span>
+                            <span class="info-value">СП-25б</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая часть: ДонНТУ и контент -->
+            <div class="hero-right">
+                <div class="university-info">
+                    <a href="https://donntu.ru" target="_blank" class="university-logo">
+                        <img src="img/346px-Gerb_donntu_2023.png" 
+                             alt="ДонНТУ" 
+                             onerror="this.onerror=null; this.src='assets/donntu-logo.png'">
+                    </a>
+                    <div class="university-text">
+                        <h3>Донецкий национальный технический университет</h3>
+                        <p>Один из ведущих технических вузов Донбасса, основанный в 1921 году.</p>
+                        <a href="https://donntu.ru" target="_blank" class="btn btn-outline">Посетить сайт ДонНТУ</a>
+                    </div>
+                </div>
+
+                <div class="welcome-message">
+                    <h1>Добро пожаловать на мой персональный сайт!</h1>
+                    <p>Здесь вы найдете информацию о моей учебной деятельности, научных интересах и личных проектах.</p>
+                    
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-book-open"></i>
+                            <h3>ЭССЕ</h3>
+                            <p>Мои размышления на философские и научные темы</p>
+                            <a href="essay.html" class="stat-link">Читать →</a>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <h3>Карта</h3>
+                            <p>Маршрут от дома до университета</p>
+                            <a href="map.html" class="stat-link">Смотреть →</a>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-gamepad"></i>
+                            <h3>Игра</h3>
+                            <p>Интерактивная мини-игра, созданная мной</p>
+                            <a href="game.html" class="stat-link">Играть →</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+    <footer>
+            <p>© 2025 Фомичёв Артём Денисович. Главная.</p>
+        </footer>
+    <script src="script.js"></script>
+</body>
+</html>

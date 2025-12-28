@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маршрут: Дом → Университет | Фомичёв Артём Денисович</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="./img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./img/favicon-16x16.png">
+    <link rel="manifest" href="./img/site.webmanifest">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Артём<span>.Сайт</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="essay.html"><i class="fas fa-book"></i> ЭССЕ</a></li>
+                <li><a href="formula.html"><i class="fas fa-calculator"></i> Формула</a></li>
+                <li><a href="map.html" class="active"><i class="fas fa-map"></i> Карта</a></li>
+                <li><a href="equation.html"><i class="fas fa-square-root-alt"></i> Уравнение</a></li>
+                <li><a href="game.html"><i class="fas fa-gamepad"></i> Игра</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1 class="page-title">Мой ежедневный маршрут</h1>
+            <p class="page-subtitle">пр. Дзержинского д.55 → ул. Кобозева д.17 (ДонНТУ)</p>
+        </div>
+
+        <div class="map-yandex-container">
+            <!-- Яндекс Карта -->
+            <div id="yandex-map" class="yandex-map"></div>
+
+            <!-- Панель управления маршрутом -->
+            <div class="route-controls-panel">
+                <div class="panel-section">
+                    <h3><i class="fas fa-route"></i> Тип маршрута</h3>
+                    <div class="route-type-buttons">
+                        <button class="route-type-btn active" data-type="auto" id="btnAuto">
+                            <i class="fas fa-car"></i>
+                            <span>Автомобиль</span>
+                        </button>
+                        <button class="route-type-btn" data-type="masstransit" id="btnTransit">
+                            <i class="fas fa-bus"></i>
+                            <span>Общ. транспорт</span>
+                        </button>
+                        <button class="route-type-btn" data-type="pedestrian" id="btnPedestrian">
+                            <i class="fas fa-walking"></i>
+                            <span>Пешком</span>
+                        </button>
+                        <button class="route-type-btn" data-type="bicycle" id="btnBicycle">
+                            <i class="fas fa-bicycle"></i>
+                            <span>Велосипед</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-info-circle"></i> Информация о маршруте</h3>
+                    <div class="route-info-display">
+                        <div class="info-row">
+                            <i class="fas fa-road"></i>
+                            <div class="info-label">Расстояние:</div>
+                            <div class="info-value" id="distanceValue">-</div>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-clock"></i>
+                            <div class="info-label">Время в пути:</div>
+                            <div class="info-value" id="timeValue">-</div>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-gas-pump"></i>
+                            <div class="info-label">Расход топлива:</div>
+                            <div class="info-value" id="fuelValue">-</div>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-ruble-sign"></i>
+                            <div class="info-label">Стоимость:</div>
+                            <div class="info-value" id="costValue">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-sliders-h"></i> Настройки карты</h3>
+                    <div class="map-settings">
+                        <label class="setting-checkbox">
+                            <input type="checkbox" id="trafficToggle" checked>
+                            <span class="checkmark"></span>
+                            <span class="setting-label">Показать пробки</span>
+                        </label>
+                        <label class="setting-checkbox">
+                            <input type="checkbox" id="transportToggle" checked>
+                            <span class="checkmark"></span>
+                            <span class="setting-label">Общественный транспорт</span>
+                        </label>
+                        <label class="setting-checkbox">
+                            <input type="checkbox" id="labelsToggle" checked>
+                            <span class="checkmark"></span>
+                            <span class="setting-label">Названия улиц</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-download"></i> Экспорт</h3>
+                    <div class="export-buttons">
+                        <button class="export-btn" id="btnPrint">
+                            <i class="fas fa-print"></i> Печать
+                        </button>
+                        <button class="export-btn" id="btnSave">
+                            <i class="fas fa-save"></i> Сохранить
+                        </button>
+                        <button class="export-btn" id="btnShare">
+                            <i class="fas fa-share-alt"></i> Поделиться
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="route-details-container">
+            <div class="route-points-card">
+                <h2><i class="fas fa-map-marker-alt"></i> Точки маршрута</h2>
+                <div class="points-timeline">
+                    <div class="point-item start">
+                        <div class="point-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="point-content">
+                            <h3>Начальная точка</h3>
+                            <p class="address">пр. Дзержинского, д. 55</p>
+                            <p class="description">Место проживания. Многоэтажный жилой дом в центре города.</p>
+                            <div class="point-meta">
+                                <span class="meta-item"><i class="fas fa-clock"></i> Выезд: 7:30</span>
+                                <span class="meta-item"><i class="fas fa-sun"></i> Утро</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="point-item transit">
+                        <div class="point-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="point-content">
+                            <h3>Прибытие в университет</h3>
+                            <p class="address">ул. Кобозева, д. 17</p>
+                            <p class="description">Донецкий национальный технический университет. Факультет интеллектуальных систем и программирования.</p>
+                            <div class="point-meta">
+                                <span class="meta-item"><i class="fas fa-clock"></i> Прибытие: 7:45</span>
+                                <span class="meta-item"><i class="fas fa-door-open"></i> Корпус №4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="route-statistics-card">
+                <h2><i class="fas fa-chart-bar"></i> Статистика маршрута</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon distance">
+                            <i class="fas fa-road"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalDistance">2.8 км</div>
+                            <div class="stat-label">Среднее расстояние</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon time">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalTime">20 мин</div>
+                            <div class="stat-label">Среднее время</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon days">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalDays">240</div>
+                            <div class="stat-label">Дней в году</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon eco">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="co2Saved">192 кг</div>
+                            <div class="stat-label">CO₂ сэкономлено</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transport-comparison">
+                    <h3><i class="fas fa-exchange-alt"></i> Сравнение видов транспорта</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Транспорт</th>
+                                <th>Время</th>
+                                <th>Стоимость</th>
+                                <th>Комфорт</th>
+                                <th>Экология</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-car"></i>
+                                    <span>Автомобиль</span>
+                                </td>
+                                <td>8-12 мин</td>
+                                <td>120 ₽</td>
+                                <td>
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </td>
+                                <td class="eco-bad">Низкая</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-bus"></i>
+                                    <span>Автобус</span>
+                                </td>
+                                <td>12-15 мин</td>
+                                <td>40 ₽</td>
+                                <td>
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </td>
+                                <td class="eco-good">Средняя</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-walking"></i>
+                                    <span>Пешком</span>
+                                </td>
+                                <td>20-30 мин</td>
+                                <td>0 ₽</td>
+                                <td>
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </td>
+                                <td class="eco-excellent">Отличная</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-bicycle"></i>
+                                    <span>Велосипед</span>
+                                </td>
+                                <td>15-20 мин</td>
+                                <td>0 ₽</td>
+                                <td>
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </td>
+                                <td class="eco-excellent">Отличная</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="route-planner-section">
+            <h2><i class="fas fa-calculator"></i> Планировщик поездок</h2>
+            
+            <div class="planner-container">
+                <div class="planner-inputs">
+                    <div class="input-group">
+                        <label for="departureTime"><i class="fas fa-clock"></i> Время отправления</label>
+                        <input type="time" id="departureTime" value="07:30">
+                    </div>
+                    <div class="input-group">
+                        <label for="transportType"><i class="fas fa-car"></i> Тип транспорта</label>
+                        <select id="transportType">
+                            <option value="auto">Автомобиль</option>
+                            <option value="masstransit">Общественный транспорт</option>
+                            <option value="pedestrian">Пешком</option>
+                            <option value="bicycle">Велосипед</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="trafficFactor"><i class="fas fa-traffic-light"></i> Учет пробок</label>
+                        <select id="trafficFactor">
+                            <option value="normal">Обычные</option>
+                            <option value="heavy">Сильные</option>
+                            <option value="no">Без пробок</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary btn-large" id="calculateTrip">
+                    <i class="fas fa-route"></i> Рассчитать поездку
+                </button>
+                
+                <div class="planner-results" id="plannerResults">
+                    <!-- Результаты будут вставлены здесь -->
+                </div>
+            </div>
+        </div>
+
+        <div class="weather-traffic-section">
+            <div class="weather-widget">
+                <h3><i class="fas fa-cloud-sun"></i> Погода на маршруте</h3>
+                <div class="weather-info" id="weatherInfo">
+                    <div class="weather-main">
+                        <div class="weather-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="weather-details">
+                            <div class="temperature">+18°C</div>
+                            <div class="condition">Ясно</div>
+                        </div>
+                    </div>
+                    <div class="weather-extra">
+                        <div class="extra-item">
+                            <i class="fas fa-wind"></i>
+                            <span>3 м/с</span>
+                        </div>
+                        <div class="extra-item">
+                            <i class="fas fa-tint"></i>
+                            <span>65%</span>
+                        </div>
+                        <div class="extra-item">
+                            <i class="fas fa-temperature-high"></i>
+                            <span>+22°C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="traffic-widget">
+                <h3><i class="fas fa-traffic-light"></i> Пробки сейчас</h3>
+                <div class="traffic-info">
+                    <div class="traffic-level">
+                        <div class="traffic-value" id="trafficValue">4 балла</div>
+                        <div class="traffic-label">Умеренные</div>
+                    </div>
+                    <div class="traffic-description">
+                        <p>На маршруте ожидаются умеренные пробки. Рекомендуемое время в пути: 45-50 минут.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+            <p>© 2025 Фомичёв Артём Денисович. Карта.</p>
+        </footer>
+
+    <!-- Яндекс API -->
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=d0977d16-42ec-4ffc-b44d-d8a760ad2387&lang=ru_RU" type="text/javascript"></script>
+    <script src="script.js"></script>
+    <script src="map-yandex-script.js"></script>
+</body>
+</html>
